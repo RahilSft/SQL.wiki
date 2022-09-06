@@ -19,3 +19,23 @@ AND CONVERT(datetime,convert(varchar,t.[Transaction Date],101))>=CONVERT(datetim
 AND CONVERT(datetime,convert(varchar,t.[Transaction Date],101))<=CONVERT(datetime,convert(varchar,@DateTo ,101))
 AND T.[ExcludeFromBalances] = 0 AND C.[Clinic Code] IN (1) 
 GROUP BY T.[Client Number],[printed name],Phone_Number
+
+
+
+
+
+
+
+Insert Into SmsTemplate (Lang,Clipboard,SMS) Values ('En',637,'Thanks for choosing elite vet, your appointment is confirmed with Dr. Maria Saliba on {datetime}')
+Insert Into SmsTemplate (Lang,Clipboard,SMS) Values ('Ar',637,'شكرا لاختيار النخبة البيطرية ، تم تأكيد موعدك مع د. ماريا صليبا {datetime}')
+Insert Into SmsTemplate (Lang,Clipboard,SMS) Values ('EnRe',637,'Thanks for choosing  Elite Veterinary, as a reminder of your appointment tomorrow with Dr. Maria Saliba - {datetime}')
+Insert Into SmsTemplate (Lang,Clipboard,SMS) Values ('ArRe',637,'شكرا لاختيار النخبة البيطرية كتذكير لموعدك غدا مع د. ماريا صليبا -{datetime}')
+
+
+
+
+
+
+
+
+
