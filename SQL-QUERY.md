@@ -1,22 +1,23 @@
-CREATE TABLE [dbo].[Clipboard Type Records](
-	[Id] [int] IDENTITY(1,1) NOT NULL,
-	[Type Name] [nvarchar](50) NULL,
-	[Default] [nvarchar](max) NULL,
-	[Type Code] [nvarchar](50) NULL,
-	[Record Date] [datetime] NULL,
-PRIMARY KEY CLUSTERED 
-(
-	[Id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+USE [ELITESOFT]
 GO
+/****** Object:  StoredProcedure [dbo].[sp_ActivateNewSchedule]    Script Date: 19-09-2022 17:08:10 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER proc [dbo].[sp_ActivateNewSchedule]
+As
 
-ALTER TABLE [dbo].[Clipboard Type Records] ADD  DEFAULT ('Appointment') FOR [Type Name]
-GO
+Insert Into [Clipboard Type Records] ([Default]) Select [Default] from [Clipboard Type] Where [Type Code] = 36
 
-ALTER TABLE [dbo].[Clipboard Type Records] ADD  DEFAULT ((36)) FOR [Type Code]
-GO
+declare @tmp varchar(max)
+SET @tmp = ''
+select @tmp = @tmp + [Default] + ',' from [Appointment_Clipboard_Schedule] Order By [Default] Asc
 
-ALTER TABLE [dbo].[Clipboard Type Records] ADD  DEFAULT (getdate()) FOR [Record Date]
-GO
+Update [Clipboard Type] Set [Default] = @tmp Where [Type Code] = 36
+
+--Update [Clipboard Type] Set [Default] = (Select STRING_AGG(
+--[Default]
+--,',') from Appointment_Clipboard_Schedule
+--Where [Type Code] = 36) Where [Type Code] = 36
 
